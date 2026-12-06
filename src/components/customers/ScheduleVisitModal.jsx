@@ -11,7 +11,7 @@ export function ScheduleVisitModal({ isOpen, onClose, customer, preselectedPlotI
   );
   const [plotId, setPlotId] = useState(preselectedPlotId || customer?.targetPlotId || '');
   const [scheduledDate, setScheduledDate] = useState(
-    new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0] // 2 days from now
+    () => new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0] // 2 days from now
   );
   const [scheduledTime, setScheduledTime] = useState('11:00');
   const [pickupRequired, setPickupRequired] = useState(true);

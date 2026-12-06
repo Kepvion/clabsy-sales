@@ -58,9 +58,9 @@ export function BookingView() {
   const [tokenAmount, setTokenAmount] = useState(100000); // ₹1,00,000
   const [paymentMode, setPaymentMode] = useState('NEFT / RTGS Transfer');
   const [transactionRef, setTransactionRef] = useState(
-    `HDFC-${Math.floor(100000 + Math.random() * 900000)}-NEFT`
+    () => `HDFC-${Math.floor(100000 + Math.random() * 900000)}-NEFT`
   );
-  const [paymentDate, setPaymentDate] = useState(new Date().toISOString().split('T')[0]);
+  const [paymentDate, setPaymentDate] = useState(() => new Date().toISOString().split('T')[0]);
 
   // Modals & Validation
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);

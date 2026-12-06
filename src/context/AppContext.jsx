@@ -17,9 +17,9 @@ const AppContext = createContext(null);
 export function AppProvider({ children }) {
   // Initialize state from localStorage if available, otherwise defaults
   const [isLoaded, setIsLoaded] = useState(false);
-  const [company, setCompany] = useState(initialCompany);
-  const [projects, setProjects] = useState(initialProjects);
-  const [agents, setAgents] = useState(initialAgents);
+  const company = initialCompany;
+  const projects = initialProjects;
+  const agents = initialAgents;
   const [plots, setPlots] = useState(initialPlots);
   const [leads, setLeads] = useState(initialLeads);
   const [siteVisits, setSiteVisits] = useState(initialSiteVisits);
@@ -340,6 +340,15 @@ export function AppProvider({ children }) {
       showToast({
         title: 'Error',
         message: 'Plot could not be found for booking.',
+        type: 'error'
+      });
+      return null;
+    }
+
+    if (plot.status !== 'Available') {
+      showToast({
+        title: 'Plot Unavailable',
+        message: `Plot ${plot.plotNumber} is already ${plot.status}.`,
         type: 'error'
       });
       return null;
