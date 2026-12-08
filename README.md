@@ -1,31 +1,28 @@
-# 🏢 Clabsy Sales — Real Estate CRM & Inventory Management Platform
+# Clabsy Sales — Real Estate CRM & Inventory Platform
 
-A modern, responsive real estate CRM and sales enablement platform built with **React 19**, **Tailwind CSS v4**, and **Vite**. Designed to streamline property inventory tracking, interactive plot mapping, lead pipeline management, customer scheduling, and sales analytics for real estate agencies.
+Real estate CRM and plot inventory platform built with **React 19**, **Tailwind CSS v4**, and **Vite** for managing property availability, interactive parcel maps, Kanban lead pipelines, site visits, and booking workflows.
 
----
-
-## ✨ Key Features
-
-- **📊 Executive Dashboard & Analytics**: Real-time sales KPIs, conversion metrics, performance trends, and an active sales agent leaderboard.
-- **🗺️ Interactive Plot & Inventory Grid**: Visual grid map visualizing plot availability (Available, Booked, Reserved, Blocked) with instant property inspection modals.
-- **📋 Kanban Lead Management Pipeline**: Full drag-and-drop style lead stage tracking (New Lead, Site Visit Scheduled, Negotiation, Closed Won/Lost).
-- **📅 Site Visit & Customer Scheduling**: Integrated visit appointment management, customer profiles, and follow-up tracking.
-- **⚡ Reactive State Architecture**: Centralized React Context (`AppContext.jsx`) ensuring instantaneous UI updates and consistent state across all modules without heavy external state libraries.
-- **🎨 Modern Dark/Light Design**: Responsive interface crafted with Tailwind CSS v4 and Lucide React icons.
+**Live Demo:** [clabsy-sales.vercel.app](https://clabsy-sales.vercel.app)
 
 ---
 
-## 🛠️ Tech Stack
+## Features
 
-- **Framework**: [React 19](https://react.dev/)
-- **Build Tool**: [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Linter**: [Oxlint](https://oxc.rs/)
+- **Executive Dashboard:** Sales KPIs, conversion breakdown, performance charts, and active agent leaderboard.
+- **Interactive Plot & Inventory Grid:** Visual parcel map with status filters (Available, Booked, Reserved, Blocked), corner charges, and inspection modals.
+- **Kanban Lead Pipeline:** Stage tracking across New Lead, Site Visit Scheduled, Negotiation, and Closed Won/Lost.
+- **Site Visit & Booking Flow:** 4-step reservation workflow with double-booking guards and customer 360° visit tracking.
+- **Client Persistence:** Centralized React Context (`AppContext.jsx`) backed by `localStorage`.
 
 ---
 
-## 🚀 Getting Started
+## Tech Stack
+
+- React 19, Vite, Tailwind CSS v4, Lucide React, Oxlint
+
+---
+
+## Getting Started
 
 ### Prerequisites
 - Node.js >= 18
@@ -57,7 +54,7 @@ A modern, responsive real estate CRM and sales enablement platform built with **
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 clabsy-sales/
@@ -81,6 +78,6 @@ clabsy-sales/
 
 ---
 
-## 📄 License
+## License
 
 MIT © [Priyanka Kumari (Kepvion)](https://github.com/Kepvion)
