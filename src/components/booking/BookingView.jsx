@@ -1,24 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { BookingSuccessModal } from './BookingSuccessModal';
 import {
   BookmarkCheck,
-  CheckCircle2,
-  Building,
-  User,
-  CreditCard,
-  FileCheck,
-  Compass,
   AlertCircle,
-  IndianRupee,
-  Calendar,
-  Sparkles,
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
   Check
 } from 'lucide-react';
-import { formatINR, formatLakhs, formatArea } from '../../utils/formatters';
+import { formatINR, formatLakhs } from '../../utils/formatters';
+
+function createFallbackTxnRef() {
+  return `TXN-${Date.now()}`;
+}
 
 export function BookingView() {
   const {
@@ -29,8 +24,7 @@ export function BookingView() {
     selectedPlotIdForBooking,
     selectedLeadIdForBooking,
     bookPlot,
-    lastConfirmedBooking,
-    setLastConfirmedBooking
+    lastConfirmedBooking
   } = useApp();
 
   // Available plots
@@ -66,19 +60,23 @@ export function BookingView() {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [validationError, setValidationError] = useState('');
 
-  // Pre-selection listener
-  useEffect(() => {
+  // Sync context pre-selections during render when parent navigates with a preselected plot/lead
+  const [prevPlotPreselect, setPrevPlotPreselect] = useState(selectedPlotIdForBooking);
+  if (selectedPlotIdForBooking !== prevPlotPreselect) {
+    setPrevPlotPreselect(selectedPlotIdForBooking);
     if (selectedPlotIdForBooking) {
       setSelectedPlotId(selectedPlotIdForBooking);
     }
-  }, [selectedPlotIdForBooking]);
+  }
 
-  useEffect(() => {
+  const [prevLeadPreselect, setPrevLeadPreselect] = useState(selectedLeadIdForBooking);
+  if (selectedLeadIdForBooking !== prevLeadPreselect) {
+    setPrevLeadPreselect(selectedLeadIdForBooking);
     if (selectedLeadIdForBooking) {
       setSelectedLeadId(selectedLeadIdForBooking);
       setLeadMode('EXISTING');
     }
-  }, [selectedLeadIdForBooking]);
+  }
 
   // Selected Plot & Project Details
   const currentPlot = plots.find((p) => p.id === selectedPlotId) || availablePlots[0];
@@ -179,7 +177,7 @@ export function BookingView() {
       projectId: currentPlot.projectId,
       tokenAmount: Number(tokenAmount),
       paymentMode,
-      transactionRef: transactionRef.trim() || `TXN-${Date.now()}`,
+      transactionRef: transactionRef.trim() || createFallbackTxnRef(),
       paymentDate,
       assignedAgentName: currentLead ? currentLead.assignedAgentName : agents[0].name
     });
