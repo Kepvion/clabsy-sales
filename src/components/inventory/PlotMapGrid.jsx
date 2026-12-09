@@ -1,18 +1,12 @@
 import React, { useState } from 'react';
-import { Badge } from '../common/Badge';
-import { formatLakhs, formatArea, formatINR } from '../../utils/formatters';
+import { formatLakhs } from '../../utils/formatters';
 import {
   Compass,
   Trees,
   Waves,
-  Sparkles,
   ShieldCheck,
   Building,
   Maximize2,
-  BookmarkCheck,
-  CalendarCheck,
-  Layers,
-  Info,
   ArrowRight
 } from 'lucide-react';
 
@@ -35,29 +29,11 @@ export function PlotMapGrid({ plots, onSelectPlot }) {
   const renderPlotCell = (plot) => {
     const isHovered = hoveredPlot?.id === plot.id;
     let cardBorder = 'border-stone-200 hover:border-emerald-700/60 hover:bg-emerald-50/20 bg-white';
-    let statusBadge = (
-      <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
-        Available
-      </span>
-    );
 
     if (plot.status === 'Reserved') {
       cardBorder = 'border-[#ecd8bd] bg-[#faf6f0] hover:border-[#c5a880]';
-      statusBadge = (
-        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-amber-900 bg-amber-100/70 px-1.5 py-0.5 rounded border border-amber-200">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />
-          Reserved
-        </span>
-      );
     } else if (plot.status === 'Sold') {
       cardBorder = 'border-stone-200 bg-stone-100/80 opacity-60 cursor-not-allowed';
-      statusBadge = (
-        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-stone-500 bg-stone-200/80 px-1.5 py-0.5 rounded">
-          <span className="w-1.5 h-1.5 rounded-full bg-stone-400" />
-          Allotted
-        </span>
-      );
     }
 
     return (

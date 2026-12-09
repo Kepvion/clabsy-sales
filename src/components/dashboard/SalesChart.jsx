@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { formatINR } from '../../utils/formatters';
 
 export function SalesChart() {
   const [activeTab, setActiveTab] = useState('revenue'); // 'revenue' | 'plots'

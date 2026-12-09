@@ -8,12 +8,8 @@ import {
   BookmarkCheck,
   CalendarCheck,
   RotateCcw,
-  Building2,
   Plus,
-  X,
-  ChevronRight,
-  ShieldCheck,
-  Sparkles
+  X
 } from 'lucide-react';
 import { Modal } from '../common/Modal';
 
